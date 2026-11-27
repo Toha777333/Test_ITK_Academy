@@ -6,7 +6,7 @@
 
 ```text
 .
-├── cmd/server/main.go               # Точка входа, HTTP-сервер и graceful shutdown
+├── cmd/main.go               # Точка входа, HTTP-сервер и graceful shutdown
 ├── internal/
 │   ├── config/                      # Загрузка конфигурации из config.env и переменных окружения
 │   ├── handler/                     # HTTP-хендлеры и unit-тесты
