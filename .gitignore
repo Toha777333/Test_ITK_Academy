@@ -1,0 +1,26 @@
+# Скомпилированные бинарники и артефакты сборки
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+wallet-service
+bin/
+dist/
+
+# Артефакты тестов и покрытия
+*.test
+*.out
+coverage.html
+
+# Локальные env-переопределения (config.env оставлен для работы docker compose из коробки)
+.env
+*.local.env
+
+# IDE, редакторы и системные файлы
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

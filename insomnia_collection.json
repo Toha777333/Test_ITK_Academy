@@ -1,0 +1,424 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-27T16:47:00.000Z",
+  "__export_source": "insomnia.desktop.app:v10.0.0",
+  "resources": [
+    {
+      "_id": "wrk_wallet_service",
+      "parentId": null,
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "name": "Wallet Service API",
+      "description": "Коллекция запросов для сервиса управления кошельками (Test_ITK_Academy)",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_base",
+      "parentId": "wrk_wallet_service",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "wallet_id": "11111111-2222-3333-4444-555555555555"
+      },
+      "dataPropertyOrder": {
+        "&": ["base_url", "wallet_id"]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1700000000000,
+      "_type": "environment"
+    },
+    {
+      "_id": "fld_health",
+      "parentId": "wrk_wallet_service",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "name": "1. Проверка состояния (Health)",
+      "description": "Проверка доступности сервиса и подключения к PostgreSQL",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_health",
+      "parentId": "fld_health",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/health",
+      "name": "GET /health (Ping БД)",
+      "description": "Возвращает 200 OK ('ok'), если база данных отвечает, иначе 503 Service Unavailable",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_positive",
+      "parentId": "wrk_wallet_service",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "name": "2. Основные сценарии (200 OK)",
+      "description": "Успешные операции пополнения, списания и получения баланса",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -900,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_deposit_success",
+      "parentId": "fld_positive",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/v1/wallet",
+      "name": "POST /api/v1/wallet (DEPOSIT - Пополнение)",
+      "description": "Пополняет баланс кошелька. Если кошелька нет — создает его с указанным балансом.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"valletId\": \"{{ _.wallet_id }}\",\n  \"operationType\": \"DEPOSIT\",\n  \"amount\": 1000\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -900,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_withdraw_success",
+      "parentId": "fld_positive",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/v1/wallet",
+      "name": "POST /api/v1/wallet (WITHDRAW - Списание)",
+      "description": "Списывает указанную сумму с кошелька, если средств достаточно.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"valletId\": \"{{ _.wallet_id }}\",\n  \"operationType\": \"WITHDRAW\",\n  \"amount\": 400\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -890,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_get_wallet_success",
+      "parentId": "fld_positive",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/v1/wallets/{{ _.wallet_id }}",
+      "name": "GET /api/v1/wallets/{WALLET_UUID} (Баланс)",
+      "description": "Возвращает текущий баланс существующего кошелька (200 OK)",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -880,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_business_errors",
+      "parentId": "wrk_wallet_service",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "name": "3. Бизнес-ошибки (404, 409)",
+      "description": "Проверка защиты от ухода баланса в минус и отсутствия кошелька",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -800,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_withdraw_insufficient_funds",
+      "parentId": "fld_business_errors",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/v1/wallet",
+      "name": "POST /api/v1/wallet - 409 Недостаточно средств",
+      "description": "Попытка списать больше средств, чем доступно на балансе (возвращает 409 Conflict, не давая уйти в минус)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"valletId\": \"{{ _.wallet_id }}\",\n  \"operationType\": \"WITHDRAW\",\n  \"amount\": 99999999\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_withdraw_wallet_not_found",
+      "parentId": "fld_business_errors",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/v1/wallet",
+      "name": "POST /api/v1/wallet - 404 Кошелек не найден при списании",
+      "description": "Попытка списать средства с несуществующего UUID кошелька",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"valletId\": \"00000000-0000-0000-0000-000000000000\",\n  \"operationType\": \"WITHDRAW\",\n  \"amount\": 100\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -790,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_get_wallet_not_found",
+      "parentId": "fld_business_errors",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/v1/wallets/00000000-0000-0000-0000-000000000000",
+      "name": "GET /api/v1/wallets/{id} - 404 Кошелек не найден",
+      "description": "Запрос баланса для несуществующего кошелька",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -780,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_validation_errors",
+      "parentId": "wrk_wallet_service",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "name": "4. Валидация входных данных (400 Bad Request)",
+      "description": "Проверка невалидных UUID, сумм, типов операций и формата JSON",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -700,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_post_invalid_uuid",
+      "parentId": "fld_validation_errors",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/v1/wallet",
+      "name": "POST /api/v1/wallet - 400 Невалидный UUID",
+      "description": "Поле valletId содержит некорректный UUID",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"valletId\": \"not-a-valid-uuid\",\n  \"operationType\": \"DEPOSIT\",\n  \"amount\": 1000\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -700,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_get_invalid_uuid",
+      "parentId": "fld_validation_errors",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/v1/wallets/not-a-valid-uuid",
+      "name": "GET /api/v1/wallets/{id} - 400 Невалидный UUID в URL",
+      "description": "В URL передан невалидный UUID",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -690,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_post_invalid_op",
+      "parentId": "fld_validation_errors",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/v1/wallet",
+      "name": "POST /api/v1/wallet - 400 Недопустимая операция",
+      "description": "В operationType передано недопустимое значение (разрешены только DEPOSIT или WITHDRAW)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"valletId\": \"{{ _.wallet_id }}\",\n  \"operationType\": \"TRANSFER\",\n  \"amount\": 500\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -680,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_post_zero_or_negative_amount",
+      "parentId": "fld_validation_errors",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/v1/wallet",
+      "name": "POST /api/v1/wallet - 400 Сумма <= 0",
+      "description": "Сумма операции должна быть строго больше нуля (amount <= 0 отклоняется)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"valletId\": \"{{ _.wallet_id }}\",\n  \"operationType\": \"DEPOSIT\",\n  \"amount\": 0\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -670,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_post_unknown_fields",
+      "parentId": "fld_validation_errors",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/v1/wallet",
+      "name": "POST /api/v1/wallet - 400 Неизвестные поля (опечатка в valletId)",
+      "description": "При передаче walletId вместо valletId сервер отклоняет запрос благодаря DisallowUnknownFields()",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"walletId\": \"{{ _.wallet_id }}\",\n  \"operationType\": \"DEPOSIT\",\n  \"amount\": 100\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -660,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    }
+  ]
+}
